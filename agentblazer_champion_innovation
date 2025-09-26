@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agentblazer Cheat Sheets • BayBridgeDigital</title>
+  <meta name="description" content="Champion & Innovator cheat sheets for Agentblazer workshops." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      /* ===== BayBridge palette (lighter logo blue) ===== */
+      --brand-primary:#0B1F44;      /* deep navy for headings */
+      --brand-secondary:#2EA7FF;    /* logo-like azure (lighter) */
+      --brand-accent:#8FD9FF;       /* soft sky accent */
+      --brand-ink:#0A1222;          /* body text */
+      --brand-muted:#5B6A86;        /* muted text */
+
+      --bg:#F8FAFF;
+      --card:#FFFFFF;
+      --line:#E8EEF7;
+
+      --radius-xl:22px;
+      --radius-lg:18px;
+      --radius-md:12px;
+
+      --shadow-1:0 8px 20px rgba(11,31,68,.08);
+      --shadow-2:0 14px 34px rgba(11,31,68,.10);
+
+      --maxw:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--brand-ink);
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(46,167,255,.16), transparent 60%),
+        radial-gradient(900px 500px at -10% 20%, rgba(143,217,255,.18), transparent 60%),
+        var(--bg);
+      line-height:1.62;
+    }
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:70;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:linear-gradient(90deg, rgba(11,31,68,.90), rgba(11,31,68,.78));
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .topbar-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+    .brand img{height:32px}
+    .brand .name{font-weight:800;letter-spacing:.2px}
+    .cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+
+    /* Tabs */
+    .tabs{
+      display:flex;gap:8px;background:rgba(255,255,255,.08);padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.18)
+    }
+    .tab{
+      appearance:none;border:0;cursor:pointer;color:#0B1F44;background:#fff;
+      padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:var(--shadow-1)
+    }
+    .tab[aria-selected="true"]{background:#E9F4FF;border:1px solid #D6EBFF;color:#0B1F44}
+    .tab[aria-selected="false"]{opacity:.85}
+
+    .btn{
+      appearance:none;border:0;cursor:pointer;text-decoration:none;
+      padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;
+      color:#0B1F44;background:#fff;box-shadow:var(--shadow-1)
+    }
+    .btn.secondary{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+
+    /* Hero */
+    .hero{
+      max-width:var(--maxw);margin:34px auto 18px;display:grid;gap:26px;grid-template-columns:1.2fr .8fr;align-items:center;padding:0 20px;
+    }
+    .hero h1{
+      margin:8px 0 10px;font-size: clamp(30px, 4.4vw, 48px);
+      line-height:1.08;color:var(--brand-primary);letter-spacing:-.6px;
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:8px;
+      background:linear-gradient(90deg, rgba(46,167,255,.18), rgba(143,217,255,.18));
+      border:1px solid rgba(46,167,255,.32);
+      color:var(--brand-primary); padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px
+    }
+    .hero p{margin:10px 0 0;color:var(--brand-muted);max-width:62ch}
+    .hero-card{
+      background:linear-gradient(160deg, #2EA7FF, #63C5FF 60%, #2EA7FF);
+      color:#06324e;border-radius:var(--radius-xl); padding:22px; box-shadow:var(--shadow-2);
+      border:1px solid rgba(255,255,255,.55)
+    }
+    .hero-card h3{margin:0 0 8px}
+    .hero-card ul{margin:0;padding-left:18px}
+    .hero-card li{margin:6px 0}
+
+    /* Layout */
+    .container{max-width:var(--maxw);margin:0 auto;padding:8px 20px 64px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+    .toc{
+      position:sticky;top:88px;align-self:start;border:1px solid var(--line);border-radius:var(--radius-lg);
+      background:var(--card);box-shadow:var(--shadow-1);padding:16px
+    }
+    .toc h4{margin:4px 8px 10px;font-size:12px;color:var(--brand-muted);text-transform:uppercase;letter-spacing:.7px}
+    .toc a{
+      display:flex;gap:10px;align-items:center;padding:10px 10px;border-radius:12px;color:var(--brand-ink);
+      text-decoration:none;border:1px solid transparent
+    }
+    .toc a:hover{background:#F1F8FF;border-color:#D6EBFF}
+    .toc .dot{width:9px;height:9px;border-radius:50%;background:var(--brand-secondary);box-shadow:0 0 0 3px rgba(46,167,255,.18)}
+    .content{display:flex;flex-direction:column;gap:20px}
+
+    /* Sections */
+    section{scroll-margin-top:96px}
+    .section{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);
+      box-shadow:var(--shadow-1);padding:22px
+    }
+    .section-header{
+      display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 8px
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:linear-gradient(90deg, rgba(46,167,255,.14), rgba(143,217,255,.14));
+      color:var(--brand-primary);border:1px solid rgba(46,167,255,.28);
+      padding:8px 12px;border-radius:999px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.7px
+    }
+    .title{font-size:clamp(22px,3.1vw,30px);margin:0}
+    .subtle{color:var(--brand-muted);font-size:14px;margin:0}
+
+    /* Cards inside sections */
+    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:10px}
+    .card{
+      grid-column:span 12;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-1);padding:16px
+    }
+    @media(min-width:920px){
+      .card.half{grid-column:span 6}
+      .card.third{grid-column:span 4}
+    }
+    .card h3{margin:6px 0 6px;font-size:18px}
+    .list{margin:8px 0 0;padding-left:18px}
+    .list li{margin:6px 0}
+
+    .callout{
+      background:linear-gradient(180deg, rgba(46,167,255,.08), rgba(143,217,255,.06));
+      border:1px dashed rgba(46,167,255,.35);
+      padding:12px;border-radius:14px;color:var(--brand-primary)
+    }
+
+    /* Helpful links section */
+    .links-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:8px}
+    .linkcard{
+      grid-column:span 12;display:flex;align-items:center;gap:12px;
+      padding:14px;border-radius:14px;border:1px solid var(--line);background:#F7FBFF;
+    }
+    @media(min-width:920px){ .linkcard.third{grid-column:span 4} }
+    .linkcard a{
+      text-decoration:none;font-weight:700;color:#0B1F44;background:#E9F4FF;border:1px solid #D6EBFF;
+      padding:9px 12px;border-radius:999px
+    }
+    .linkcard p{margin:0;color:var(--brand-muted)}
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--line);padding:26px 20px;color:var(--brand-muted);text-align:center
+    }
+    .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .link{
+      display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#0B1F44;
+      background:#E9F4FF;border:1px solid #D6EBFF;padding:9px 12px;border-radius:999px;font-weight:700
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:999px;font-size:12px;
+      background:var(--brand-primary);color:#fff
+    }
+
+    /* Utility */
+    .divider{height:1px;background:var(--line);margin:14px 0}
+    .emoji{font-size:18px}
+
+    /* Hide/show tracks */
+    .track{display:none}
+    .track[aria-hidden="false"]{display:block}
+
+    /* Small tweak so TOC sticks under tabs too */
+    .topbar + .hero{margin-top:10px}
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://www.baybridgedigital.com/" target="_blank" rel="noopener">
+        <img alt="BayBridge Digital logo" src="https://cdn.prod.website-files.com/657300ea5faeae38b9d5cb58/657b22ed0e7ec0b495b5b88b_Baybridge%20Digital.svg" />
+        <span class="name">BayBridgeDigital</span>
+      </a>
+      <div class="cta">
+        <div class="tabs" role="tablist" aria-label="Tracks">
+          <button id="tab-champion" class="tab" role="tab" aria-selected="true" aria-controls="panel-champion">Champion</button>
+          <button id="tab-innovator" class="tab" role="tab" aria-selected="false" aria-controls="panel-innovator">Innovator</button>
+        </div>
+        <a class="btn secondary" href="https://trailhead.salesforce.com/agentblazer" target="_blank" rel="noopener">Agentblazer</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero (shared) -->
+  <header class="hero" id="hero">
+    <div>
+      <span class="kicker">Agentblazer Workshops</span>
+      <h1 id="hero-title">Agentforce / Agentblazer <span id="hero-track">Champion</span> Cheat Sheets</h1>
+      <p id="hero-desc">Concise, quiz-ready notes. Switch tabs to view the other track.</p>
+      <div class="pill">BayBridgeDigital • Salesforce </div>
+    </div>
+    <aside class="hero-card" role="complementary" aria-label="What’s inside">
+      <h3>What’s inside</h3>
+      <ul id="hero-ul">
+        <!-- Filled by JS per track for quick at-a-glance topics -->
+      </ul>
+    </aside>
+  </header>
+
+  <!-- =========================
+       CHAMPION (Track 1)
+  ========================== -->
+  <main id="panel-champion" class="track" role="tabpanel" aria-labelledby="tab-champion" aria-hidden="false">
+    <div class="container">
+      <!-- TOC -->
+      <nav class="toc" aria-label="On this page">
+        <h4>Champion Contents</h4>
+        <a href="#ai-basics"><span class="dot"></span><span>🤖 AI Basics</span></a>
+        <a href="#explore-ai"><span class="dot"></span><span>🔍 Explore Salesforce AI</span></a>
+        <a href="#meet-agentforce"><span class="dot"></span><span>🤝 Meet Agentforce</span></a>
+        <a href="#links-champion"><span class="dot"></span><span>🔗 Helpful Links</span></a>
+      </nav>
+
+      <div class="content">
+        <!-- AI BASICS -->
+        <section id="ai-basics" class="section" aria-labelledby="ai-basics-title">
+          <div class="section-header">
+            <span class="badge">Chapter • Cheat Sheet</span>
+            <h2 class="title" id="ai-basics-title">🤖 Agentforce / AI Basics</h2>
+            <p class="subtle">Foundations, NLP, Generative AI, and LLM essentials.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>🌱 AI Foundations</h3>
+              <ul class="list">
+                <li>AI learns from <strong>patterns in data</strong> to optimize goals (not intuition or fiction).</li>
+                <li><strong>Task types:</strong> Numeric prediction, Classification, Language processing, Robotic navigation.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>🗣️ NLP Essentials</h3>
+              <ul class="list">
+                <li>NLP = computers understanding everyday human language.</li>
+                <li>Neural networks → <strong>faster</strong> & <strong>more context-aware</strong> NLP.</li>
+                <li><strong>Techniques:</strong> Tokenization, Stemming, Lemmatization (POS-aware), Parsing.</li>
+              </ul>
+            </article>
+
+            <article class="card half">
+              <h3>🧠 Generative AI</h3>
+              <ul class="list">
+                <li>Rapid gains from <strong>new architectures</strong>, <strong>massive data</strong>, <strong>parallel computing</strong>.</li>
+                <li><strong>Hallucination:</strong> plausible but incorrect output — verify facts.</li>
+                <li>“Favorite color?” → not opinions; it predicts likely text.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>⚙️ LLMs & Parameters</h3>
+              <ul class="list">
+                <li><strong>Parameters</strong> = learned weights that capture patterns.</li>
+                <li>More parameters → more capacity for nuanced, human-like text.</li>
+                <li>Use <strong>multiple LLMs</strong> to match different org use cases.</li>
+                <li><strong>Geo-aware models</strong> → control data residency and compliance.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="callout"><span class="emoji">✅</span>
+                <strong>Remember:</strong> Is the task about understanding language, predicting numbers, or categorizing? Generative AI = patterns, not personal experience. Always add context.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- EXPLORE SALESFORCE AI -->
+        <section id="explore-ai" class="section" aria-labelledby="explore-ai-title">
+          <div class="section-header">
+            <span class="badge">Chapter • Cheat Sheet</span>
+            <h2 class="title" id="explore-ai-title">🔍 Explore Salesforce AI</h2>
+            <p class="subtle">Data-driven decisions, Prompt Builder, and the Einstein Trust Layer.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>📊 Data & Decisions</h3>
+              <ul class="list">
+                <li><strong>Traditional</strong> → intuition & experience. <strong>Data-driven</strong> → analysis & evidence.</li>
+                <li>Data types: <strong>Structured</strong>, <strong>Unstructured</strong>, <strong>Semi-structured</strong>.</li>
+                <li><strong>Data cleaning</strong> boosts accuracy by fixing errors/inconsistencies.</li>
+                <li>Protect privacy throughout the lifecycle; know GDPR obligations.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>🤖 ML vs Programming</h3>
+              <ul class="list">
+                <li>Traditional programming = explicit rules; ML <strong>learns from data</strong> to predict.</li>
+                <li>Generative models produce human-like text by next-token prediction.</li>
+              </ul>
+            </article>
+
+            <article class="card third">
+              <h3>✍️ Prompting</h3>
+              <ul class="list">
+                <li><strong>Prompts</strong> = instructions; include a clear <strong>goal</strong>.</li>
+                <li><strong>Prompt templates</strong> → reusable & scalable.</li>
+              </ul>
+            </article>
+            <article class="card third">
+              <h3>🧱 Prompt Builder</h3>
+              <ul class="list">
+                <li>Add business data via <strong>Merge Fields</strong> and <strong>Flows</strong>.</li>
+                <li>Email templates: specify <strong>Recipient</strong> and <strong>Sender</strong>.</li>
+                <li>Use <strong>Preview</strong> & <strong>Revise</strong> to iterate; check <strong>Factual Accuracy</strong>.</li>
+                <li>Field Generation requires <strong>Template Name</strong> + <strong>Object</strong>; used in compatible flows.</li>
+              </ul>
+            </article>
+            <article class="card third">
+              <h3>🔐 Einstein Trust Layer</h3>
+              <ul class="list">
+                <li><strong>Dynamic grounding</strong> injects authorized, relevant org data into prompts.</li>
+                <li><strong>Prompt-defense guardrails</strong> mitigate prompt injection.</li>
+                <li><strong>Zero data retention</strong> options; <strong>toxicity scanning</strong> with ML.</li>
+                <li>#1 Salesforce value: <strong>Trust</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>🧑‍💻 Agents in Business</h3>
+              <ul class="list">
+                <li>Autonomous agents <strong>decide + act</strong> (vs chatbots with scripted replies).</li>
+                <li>Benefits: free humans for complex/sensitive work; keep human oversight.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- MEET AGENTFORCE -->
+        <section id="meet-agentforce" class="section" aria-labelledby="meet-agentforce-title">
+          <div class="section-header">
+            <span class="badge">Chapter • Cheat Sheet</span>
+            <h2 class="title" id="meet-agentforce-title">🤝 Meet Agentforce</h2>
+            <p class="subtle">Topics, Actions, Agent Type, Atlas Reasoning Engine, and Data Libraries.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>🧩 Topics & Actions</h3>
+              <ul class="list">
+                <li><strong>Topics</strong> = areas of work; <strong>Actions</strong> = specific tasks.</li>
+                <li><strong>Agent Type</strong> influences available topics & actions.</li>
+                <li>Define the agent’s role during the <strong>Agent Type</strong> step in <strong>Agentforce Builder</strong>.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>⚙️ Conversation Flow</h3>
+              <ul class="list">
+                <li>The <strong>Atlas Reasoning Engine</strong> shifts topics and triggers the right action as context changes.</li>
+                <li>Reuse existing <strong>flows</strong> & <strong>prompt templates</strong>—no need to start from scratch.</li>
+                <li>Mix <strong>custom</strong> and <strong>standard</strong> topics/actions simultaneously.</li>
+              </ul>
+            </article>
+
+            <article class="card half">
+              <h3>📚 Data Libraries</h3>
+              <ul class="list">
+                <li>Support: <strong>Knowledge records & fields</strong> (structured) + <strong>uploaded files</strong> (unstructured).</li>
+                <li><strong>Automatic indexing</strong> across data types → faster, more accurate answers.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>🛠️ Sales Use Cases</h3>
+              <ul class="list">
+                <li><strong>SDR Agent</strong> grounded in <strong>sales, product, and customer data</strong>.</li>
+                <li><strong>Sales Coach</strong> gives <strong>deal-specific, personalized feedback</strong> to reps.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="callout"><span class="emoji">✅</span>
+                <strong>Quick quiz cues:</strong> Topic switching → Atlas Reasoning Engine. Role → Agent Type. Flexibility → custom + standard, and reuse flows/templates. Data Library → structured + unstructured with auto-indexing. Sales Coach → deal-specific feedback.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Helpful Links (Champion) -->
+        <section id="links-champion" class="section" aria-labelledby="links-champion-title">
+          <div class="section-header">
+            <span class="badge">Resources</span>
+            <h2 class="title" id="links-champion-title">🔗 Helpful Links (Champion)</h2>
+            <p class="subtle">Quick access to set-up guides and troubleshooting.</p>
+          </div>
+          <div class="links-grid">
+            <div class="linkcard third">
+              <div>🚀</div>
+              <div>
+                <h3 style="margin:0 0 6px;font-size:18px">Quick Start: Build a Service Agent with Agentforce</h3>
+                <p>Create an AI service agent end-to-end.</p>
+              </div>
+              <a href="https://howtoagentforce.com/how-to-create-an-ai-service-agent/" target="_blank" rel="noopener">Open guide</a>
+            </div>
+
+            <div class="linkcard third">
+              <div>🧩</div>
+              <div>
+                <h3 style="margin:0 0 6px;font-size:18px">Connect Data Cloud to Agentforce & Prompt Builder</h3>
+                <p>Video walkthrough: connect & ground your prompts.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=eXoMn2LkX-I" target="_blank" rel="noopener">Watch video</a>
+            </div>
+
+            <div class="linkcard third">
+              <div>🛠️</div>
+              <div>
+                <h3 style="margin:0 0 6px;font-size:18px">Solve “Mapping from Data Streams” Error</h3>
+                <p>Agentblazer Champion: common setup fix.</p>
+              </div>
+              <a href="https://howtoagentforce.com/how-to-complete-the-agentblazer-champion-solve-for-the-mapping-from-data-streams-error/" target="_blank" rel="noopener">Troubleshoot</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================
+       INNOVATOR (Track 2)
+  ========================== -->
+  <main id="panel-innovator" class="track" role="tabpanel" aria-labelledby="tab-innovator" aria-hidden="true">
+    <div class="container">
+      <!-- TOC -->
+      <nav class="toc" aria-label="On this page">
+        <h4>Innovator Contents</h4>
+        <a href="#ai-strategy"><span class="dot"></span><span>🎯 AI Strategy</span></a>
+        <a href="#ai-data"><span class="dot"></span><span>📦 AI + Data Planning</span></a>
+        <a href="#agent-planning"><span class="dot"></span><span>🧭 Agent Planning</span></a>
+        <a href="#builder-basics"><span class="dot"></span><span>🛠️ Agentforce Builder Basics</span></a>
+        <a href="#sales-coach"><span class="dot"></span><span>🧑‍🏫 Sales Coach</span></a>
+        <a href="#sdr"><span class="dot"></span><span>🚀 SDR Agent</span></a>
+        <a href="#helpful-links"><span class="dot"></span><span>🔗 Helpful Links</span></a>
+      </nav>
+
+      <div class="content">
+        <!-- AI STRATEGY -->
+        <section id="ai-strategy" class="section" aria-labelledby="ai-strategy-title">
+          <div class="section-header">
+            <span class="badge">Module • AI Strategy</span>
+            <h2 class="title" id="ai-strategy-title">🎯 Define Vision, Governance, and Use Cases</h2>
+            <p class="subtle">Build vision, establish governance, and prioritize high-impact use cases.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>Vision</h3>
+              <ul class="list">
+                <li>Blend <strong>top-down</strong> strategy & <strong>bottom-up</strong> opportunities.</li>
+                <li>Start by aligning on <strong>business goals</strong> the AI program serves.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Governance</h3>
+              <ul class="list">
+                <li>Inventory AI usage for a <strong>complete risk view</strong> (incl. shadow AI).</li>
+                <li>Rate risks by <strong>likelihood × impact</strong> to prioritize mitigations.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Use Cases</h3>
+              <ul class="list">
+                <li>Prioritize by <strong>business value</strong> (revenue, cost, CX, risk).</li>
+                <li>New to AI? Start with <strong>high-value, low-effort</strong> wins.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- AI + DATA -->
+        <section id="ai-data" class="section" aria-labelledby="ai-data-title">
+          <div class="section-header">
+            <span class="badge">Module • AI + Data</span>
+            <h2 class="title" id="ai-data-title">📦 Project Planning: Kickoff, Data, Trust</h2>
+            <p class="subtle">Set sponsorship, clean the right data, and embed trust early.</p>
+          </div>
+          <div class="cards">
+            <article class="card third">
+              <h3>Kickoff</h3>
+              <ul class="list">
+                <li><strong>Executive sponsor</strong> prioritizes & allocates resources.</li>
+                <li>Design the <strong>trust strategy</strong> during <strong>Ideate</strong>.</li>
+              </ul>
+            </article>
+            <article class="card third">
+              <h3>Data Prep</h3>
+              <ul class="list">
+                <li>Too much to clean? <strong>Clean only what the use case needs</strong>.</li>
+                <li><strong>Data governance</strong> → consistency, ownership, access rules.</li>
+              </ul>
+            </article>
+            <article class="card third">
+              <h3>Trust Strategy</h3>
+              <ul class="list">
+                <li>Risk areas: <strong>toxicity</strong>, <strong>bias</strong>, <strong>technical attacks</strong>.</li>
+                <li><strong>Data masking</strong> helps prevent <strong>data leaks</strong>.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- AGENT PLANNING -->
+        <section id="agent-planning" class="section" aria-labelledby="agent-planning-title">
+          <div class="section-header">
+            <span class="badge">Module • Agentforce</span>
+            <h2 class="title" id="agent-planning-title">🧭 Agent Planning & Design</h2>
+            <p class="subtle">Scope, escalation, permissions, process mapping, and topic design.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>Scope & Safety</h3>
+              <ul class="list">
+                <li>Pick work with <strong>clear rules/policies</strong> and moderate stakes.</li>
+                <li><strong>Limited scope</strong> proves value, manages risk, enables scale.</li>
+                <li>Escalate to humans for policy, regulation, or sensitive cases.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Access & Risk</h3>
+              <ul class="list">
+                <li>Agents start with <strong>very limited permissions</strong>; grant only what’s needed.</li>
+                <li>Combine tech guardrails with <strong>people/process controls</strong>.</li>
+                <li>Risk framing: <strong>People • Business • Technology • Data</strong>.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Process Mapping</h3>
+              <ul class="list">
+                <li>Visualize steps end-to-end; clarity drives configuration quality.</li>
+                <li>If you can’t define the process, AI can’t reliably execute it.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Topics & Actions</h3>
+              <ul class="list">
+                <li><strong>Instructions</strong> set role & boundaries for the topic.</li>
+                <li><strong>Deterministic</strong> actions → consistent output every run.</li>
+                <li><strong>Topic classification</strong> maps inputs to topics.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Trusted Agentic AI</h3>
+              <ul class="list">
+                <li>Key risk: <strong>unexpected behavior / unintended consequences</strong>.</li>
+                <li>Principles: <strong>accuracy</strong> & <strong>safety</strong> (+ transparency, oversight).</li>
+                <li>Salesforce uses <strong>manual + automated red-teaming</strong>; iterate continuously.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Tuning Behavior</h3>
+              <ul class="list">
+                <li>Adjust <strong>topic instructions</strong> & <strong>actions</strong> (not core code).</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- BUILDER BASICS -->
+        <section id="builder-basics" class="section" aria-labelledby="builder-basics-title">
+          <div class="section-header">
+            <span class="badge">Module • Builder Basics</span>
+            <h2 class="title" id="builder-basics-title">🛠️ Agentforce Builder Basics</h2>
+            <p class="subtle">Enablement, troubleshooting, data, and customization.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>Enable & Access</h3>
+              <ul class="list">
+                <li>Enable Agentforce in <strong>Setup</strong>.</li>
+                <li>Access agents from the <strong>Agentforce Agents</strong> screen.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Observe & Troubleshoot</h3>
+              <ul class="list">
+                <li><strong>Enhanced Event Logs</strong> → test & troubleshoot behavior.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Use Your Data</h3>
+              <ul class="list">
+                <li>Turn on <strong>Data Cloud</strong> + Einstein Data Library to ground responses.</li>
+                <li>Topic guardrails live in <strong>Instructions</strong>.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Customize</h3>
+              <ul class="list">
+                <li><strong>Create new version</strong> to edit a standard topic.</li>
+                <li>Personalize with uploaded knowledge/docs via <strong>Data Cloud</strong>.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <div class="callout"><span class="emoji">✅</span>
+                <strong>Tip:</strong> Event logs are for QA & troubleshooting—not marketing quotes or auto-emails.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SALES COACH -->
+        <section id="sales-coach" class="section" aria-labelledby="sales-coach-title">
+          <div class="section-header">
+            <span class="badge">Module • Sales Coach</span>
+            <h2 class="title" id="sales-coach-title">🧑‍🏫 Agentforce Sales Coach</h2>
+            <p class="subtle">Prep, practice, and deal-specific coaching.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>How it helps</h3>
+              <ul class="list">
+                <li>Enables reps to <strong>practice pitches</strong> and prep for meetings.</li>
+                <li>Focuses on <strong>deal-specific, personalized</strong> feedback.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>OOTB Building Blocks</h3>
+              <ul class="list">
+                <li>Centered on <strong>Actions</strong>, <strong>Prompts</strong>, and <strong>Einstein GenAI</strong>.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- SDR -->
+        <section id="sdr" class="section" aria-labelledby="sdr-title">
+          <div class="section-header">
+            <span class="badge">Module • SDR Agent</span>
+            <h2 class="title" id="sdr-title">🚀 Agentforce SDR Setup & Customization</h2>
+            <p class="subtle">24/7 nurturing, grounding with Data Cloud, testing, and engagement rules.</p>
+          </div>
+          <div class="cards">
+            <article class="card half">
+              <h3>What it is</h3>
+              <ul class="list">
+                <li><strong>Autonomous</strong> agent that can run <strong>personalized 24/7 lead nurturing</strong> with oversight.</li>
+                <li>Expands via <strong>Topics, Instructions, Actions</strong>.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Data & Email</h3>
+              <ul class="list">
+                <li><strong>Data Cloud</strong> grounds responses with your uploaded company/product/customer info.</li>
+                <li><strong>EAC</strong> keeps agent emails visible in Salesforce.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Test & Interact</h3>
+              <ul class="list">
+                <li>Add the activated <strong>SDR Action</strong> to a <strong>Lead page layout</strong> & create a <strong>test lead</strong>.</li>
+                <li><strong>Engagement Rules</strong> decide when/how to contact leads.</li>
+              </ul>
+            </article>
+            <article class="card half">
+              <h3>Prompts & Guardrails</h3>
+              <ul class="list">
+                <li>A <strong>prompt</strong> = detailed instructions for a specific task.</li>
+                <li>Write <strong>direct constraints</strong> (avoid passive/vague language).</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Helpful Links (Innovator) -->
+        <section id="helpful-links" class="section" aria-labelledby="links-title">
+          <div class="section-header">
+            <span class="badge">Resources</span>
+            <h2 class="title" id="links-title">🔗 Helpful Links (Innovator)</h2>
+            <p class="subtle">Hands-on videos, quick starts, and superbadges.</p>
+          </div>
+          <div class="links-grid">
+            <!-- Quick starts / videos -->
+            <div class="linkcard third">
+              <div>🎬</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Get Hands On with Prompt Builder</h3>
+                <p>Video walkthrough: building effective prompts.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=elafHY3m328" target="_blank" rel="noopener">Watch</a>
+            </div>
+            <div class="linkcard third">
+              <div>⚡</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Quick Start: Agent Actions</h3>
+                <p>Create and wire actions into your agent.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=tmDo8bRXwVA" target="_blank" rel="noopener">Watch</a>
+            </div>
+            <div class="linkcard third">
+              <div>🧩</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Customize a Service Agent with Prompts, Flows, & Actions</h3>
+                <p>End-to-end configuration for a service agent.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=zXpUn_4RBi8" target="_blank" rel="noopener">Watch</a>
+            </div>
+
+            <!-- How-to articles -->
+            <div class="linkcard third">
+              <div>🚀</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Build a Service Agent with Agentforce</h3>
+                <p>Step-by-step guide to create your first service agent.</p>
+              </div>
+              <a href="https://howtoagentforce.com/how-to-create-an-ai-service-agent/" target="_blank" rel="noopener">Open guide</a>
+            </div>
+            <div class="linkcard third">
+              <div>🛠️</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Fix “Mapping from Data Streams” Error</h3>
+                <p>Troubleshoot a common Innovator challenge issue.</p>
+              </div>
+              <a href="https://howtoagentforce.com/how-to-complete-the-agentblazer-champion-solve-for-the-mapping-from-data-streams-error/" target="_blank" rel="noopener">Troubleshoot</a>
+            </div>
+
+            <!-- Superbadges -->
+            <div class="linkcard third">
+              <div>🏅</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Innovator Challenge (Superbadges)</h3>
+                <p>All challenges in one place.</p>
+              </div>
+              <a href="https://howtoagentforce.com/innovator-challenge/" target="_blank" rel="noopener">Open hub</a>
+            </div>
+
+            <!-- Service Superbadge -->
+            <div class="linkcard third">
+              <div>🧭</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Service Superbadge • Exercise 1</h3>
+                <p>Set up the agent & Einstein Data Library.</p>
+              </div>
+              <a href="https://howtoagentforce.com/2025/07/29/how-to-complete-the-agentforce-service-superbadge-unit-exercise-i-set-up-the-agent-and-einstein-data-library/" target="_blank" rel="noopener">Open</a>
+            </div>
+            <div class="linkcard third">
+              <div>🧭</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Service Superbadge • Exercise 2</h3>
+                <p>Create the Booking Management topic.</p>
+              </div>
+              <a href="https://howtoagentforce.com/2025/07/30/how-to-complete-the-agentforce-service-superbadge-unit-exercise-ii-create-the-booking-management-topic/" target="_blank" rel="noopener">Open</a>
+            </div>
+            <div class="linkcard third">
+              <div>🧭</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Service Superbadge • Exercise 3</h3>
+                <p>Add standard topics.</p>
+              </div>
+              <a href="https://howtoagentforce.com/2025/08/03/how-to-complete-the-agentforce-service-superbadge-unit-exercise-iii-add-standard-topics/" target="_blank" rel="noopener">Open</a>
+            </div>
+            <div class="linkcard third">
+              <div>🧭</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Service Superbadge • Exercise 4</h3>
+                <p>Deploy agent & transfer conversations.</p>
+              </div>
+              <a href="https://howtoagentforce.com/2025/08/08/how-to-complete-the-agentforce-service-superbadge-unit-exercise-4-deploy-agent-and-transfer-conversations/" target="_blank" rel="noopener">Open</a>
+            </div>
+
+            <!-- Prompt Builder Superbadge -->
+            <div class="linkcard third">
+              <div>🧠</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Prompt Builder Templates • Exercise 1</h3>
+                <p>Start the Innovator Prompt Builder unit.</p>
+              </div>
+              <a href="https://howtoagentforce.com/2025/07/13/how-to-finish-exercise-i-of-the-prompt-builder-templates-superbadge-unit-agentblazer-innovator-challenge/" target="_blank" rel="noopener">Open</a>
+            </div>
+            <div class="linkcard third">
+              <div>🧠</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Prompt Builder Templates • Exercise 2</h3>
+                <p>Continue building reusable templates.</p>
+              </div>
+              <a href="https://howtoagentforce.com/2025/07/19/how-to-finish-exercise-ii-of-the-prompt-builder-templates-superbadge-unit-agentblazer-innovator-challenge/" target="_blank" rel="noopener">Open</a>
+            </div>
+            <div class="linkcard third">
+              <div>🧠</div><div>
+                <h3 style="margin:0 0 6px;font-size:18px">Prompt Builder Templates • Exercise 3</h3>
+                <p>Create a prompt template for an engagement email.</p>
+              </div>
+              <a href="https://howtoagentforce.com/2025/07/27/how-to-finish-exercise-iii-of-the-prompt-builder-templates-superbadge-unit-agentblazer-innovator-challenge-create-a-prompt-template-for-an-engagement-email/" target="_blank" rel="noopener">Open</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (shared) -->
+  <footer>
+    <div class="links" role="list">
+      <a class="link" href="https://trailhead.salesforce.com/agentblazer" target="_blank" rel="noopener">Trailhead: Agentblazer</a>
+      <a class="link" href="https://www.baybridgedigital.com/" target="_blank" rel="noopener">BayBridgeDigital</a>
+      <a class="link" href="#links-champion">Champion Links</a>
+      <a class="link" href="#helpful-links">Innovator Links</a>
+    </div>
+    <p style="margin:14px 0 0">© BayBridgeDigital • Agentblazer Cheat Sheets</p>
+  </footer>
+
+  <script>
+    // Simple tab switcher with accessible ARIA updates + hero quick bullets
+    const tabs = {
+      champion: {
+        title: 'Agentforce / Agentblazer Champion Cheat Sheets',
+        bullets: [
+          'AI Foundations & NLP',
+          'Salesforce AI + Prompt Builder',
+          'Agentforce: Topics, Actions, Data'
+        ],
+        show: 'panel-champion',
+        hide: 'panel-innovator'
+      },
+      innovator: {
+        title: 'Agentforce Innovator Cheat Sheets',
+        bullets: [
+          'AI Strategy & Governance',
+          'Data Prep & Trust Strategy',
+          'Agent Planning & Builder',
+          'Sales Coach & SDR Agent'
+        ],
+        show: 'panel-innovator',
+        hide: 'panel-champion'
+      }
+    };
+
+    const heroTitle = document.getElementById('hero-title');
+    const heroTrack = document.getElementById('hero-track');
+    const heroUL = document.getElementById('hero-ul');
+    const tabChampion = document.getElementById('tab-champion');
+    const tabInnovator = document.getElementById('tab-innovator');
+    const panelChampion = document.getElementById('panel-champion');
+    const panelInnovator = document.getElementById('panel-innovator');
+
+    function setTrack(track){
+      const cfg = tabs[track];
+      // Tabs ARIA
+      tabChampion.setAttribute('aria-selected', track==='champion' ? 'true' : 'false');
+      tabInnovator.setAttribute('aria-selected', track==='innovator' ? 'true' : 'false');
+      // Panels
+      panelChampion.setAttribute('aria-hidden', track==='champion' ? 'false' : 'true');
+      panelInnovator.setAttribute('aria-hidden', track==='innovator' ? 'false' : 'true');
+      // Hero
+      heroTitle.textContent = cfg.title;
+      heroTrack.textContent = track.charAt(0).toUpperCase() + track.slice(1);
+      heroUL.innerHTML = cfg.bullets.map(b => `<li><strong>${b}</strong></li>`).join('');
+      // Scroll to top of hero on switch for better UX
+      document.getElementById('hero').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    tabChampion.addEventListener('click', () => setTrack('champion'));
+    tabInnovator.addEventListener('click', () => setTrack('innovator'));
+
+    // Initialize hero bullets for default track (Champion)
+    heroUL.innerHTML = tabs.champion.bullets.map(b => `<li><strong>${b}</strong></li>`).join('');
+  </script>
+</body>
+</html>
